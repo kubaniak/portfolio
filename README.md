@@ -9,6 +9,14 @@ assets/style.css                                  shared styles (light and dark 
 .nojekyll                                         tells GitHub Pages to serve the files as they are
 ```
 
+## Adding a position
+
+Each job is one `<div class="job" id="...">` block inside the Experience section of `index.html`, most recent first.
+Copy the Pilatus block, give it a new `id`, and fill in the header (company, role, dates), the summary, the stats and the project cards.
+Consecutive jobs are separated automatically by a dashed line.
+
+Both pages carry `<meta name="robots" content="noindex">`, so search engines leave the site out and it is reached only through the link you send. Remove that line if you want it indexed.
+
 ## Before publishing
 
 1. Add the LinkedIn URL in the contact section of `index.html` (currently commented out).

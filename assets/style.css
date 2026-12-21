@@ -48,12 +48,10 @@ nav.top .name { white-space: nowrap; }
 @media (max-width: 640px) {
   nav.top ul { gap: 14px; font-size: 14px; }
   nav.top ul li.hide-sm { display: none; }
-  header.hero { padding: 56px 0 40px; }
-  .featured { padding: 22px; }
 }
 
 /* hero */
-header.hero { padding: 88px 0 56px; }
+header.hero { padding: 80px 0 52px; }
 .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 18px; }
 h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 22px; font-weight: 700; max-width: 17ch; }
 .lede { font-size: 20px; color: var(--muted); max-width: 62ch; margin: 0 0 30px; }
@@ -62,6 +60,17 @@ h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.08; letter-spacing: -0.
 .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--surface); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn:hover { text-decoration: none; filter: brightness(1.05); }
+
+/* experience */
+.kicker { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 22px; }
+.job + .job { margin-top: 72px; padding-top: 56px; border-top: 1px dashed var(--line); }
+.job-head h2 { font-size: 32px; margin: 0; }
+.job-head .role { font-family: var(--mono); font-size: 14px; color: var(--muted); margin: 6px 0 20px; }
+.job-summary { max-width: 68ch; margin: 0 0 28px; }
+.job-part { margin-top: 56px; scroll-margin-top: 72px; }
+.job-part h3 { font-size: 22px; margin: 0 0 8px; }
+.part-intro { color: var(--muted); max-width: 64ch; margin: 0 0 24px; }
+section { scroll-margin-top: 56px; }
 
 /* stats */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 8px 0 0; }
@@ -81,11 +90,13 @@ h3 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.01em; }
 .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .principle { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
 .principle .num { font-family: var(--mono); color: var(--accent); font-size: 13px; }
+.principle h4 { margin: 4px 0 6px; font-size: 18px; letter-spacing: -0.01em; }
 .principle p { margin: 6px 0 0; color: var(--muted); font-size: 16px; }
 @media (max-width: 720px) { .principles { grid-template-columns: 1fr; } }
 
 /* featured */
 .featured { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 34px; }
+.featured-title { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.01em; }
 .tag { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
 .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 28px 0 26px; }
 .flow .step { position: relative; padding: 16px 18px; border: 1px solid var(--line); background: var(--bg); font-size: 14.5px; }
@@ -100,14 +111,14 @@ h3 { font-size: 20px; margin: 0 0 6px; letter-spacing: -0.01em; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
 .two-col ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 16px; }
 .two-col li { margin-bottom: 6px; }
-.two-col h4 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--mono); color: var(--ink); }
+.two-col h5 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em; font-family: var(--mono); color: var(--ink); }
 @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
 
 /* projects */
 .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .project { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; }
 .project .area { font-family: var(--mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.project h3 { margin-top: 6px; }
+.project h4 { margin: 6px 0 6px; font-size: 19px; letter-spacing: -0.01em; }
 .project p { color: var(--muted); font-size: 15.5px; margin: 6px 0 12px; }
 .project ul { margin: 0 0 14px; padding-left: 18px; font-size: 15px; color: var(--muted); }
 .project li { margin-bottom: 4px; }
@@ -143,3 +154,10 @@ article pre { background: var(--code-bg); border-radius: 10px; padding: 18px 20p
 article pre code { background: none; padding: 0; font-size: inherit; }
 article .callout { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin: 30px 0; }
 article .callout p { font-family: var(--sans); font-size: 16px; margin: 0; }
+
+/* small screens: kept last so these override the base rules above */
+@media (max-width: 640px) {
+  header.hero { padding: 52px 0 36px; }
+  .featured { padding: 22px; }
+  .job-head h2 { font-size: 28px; }
+}

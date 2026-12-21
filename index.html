@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Martin Zahariev · AI-native engineering</title>
-  <meta name="description" content="Martin Zahariev builds engineering software with AI coding agents, and designs the agent skills that let other engineers do the same. ETH Zurich robotics MSc; flight-test tools at Pilatus Aircraft.">
-  <meta property="og:title" content="Martin Zahariev · AI-native engineering">
-  <meta property="og:description" content="10 repositories, ~30k lines and 700+ tests of flight-test software built with AI coding agents in six months, plus agent skills engineers use from chat.">
+  <title>Martin Zahariev · Work portfolio</title>
+  <meta name="description" content="Work portfolio of Martin Zahariev, MSc student in Robotics, Systems and Control at ETH Zurich: software tools built with AI coding agents for the Pilatus Aircraft flight-test department.">
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Martin Zahariev · Work portfolio">
+  <meta property="og:description" content="Flight-test engineering internship at Pilatus Aircraft, Jul to Dec 2026: 10 repositories of analysis, planning, monitoring and reporting tools built with AI coding agents.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -16,10 +17,9 @@
   <div class="wrap">
     <a class="name" href="#">Martin Zahariev</a>
     <ul>
-      <li class="hide-sm"><a href="#ai">How I work</a></li>
-      <li><a href="#featured">Featured</a></li>
-      <li class="hide-sm"><a href="#projects">Projects</a></li>
-      <li><a href="#writing">Writing</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#writing">Writing</a></li>
+      <li class="hide-sm"><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -27,208 +27,219 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">AI-native engineer · ETH Zurich robotics MSc</p>
-    <h1>I build engineering software with AI agents, and make them usable for whole teams.</h1>
+    <p class="eyebrow">Work portfolio</p>
+    <h1>Martin Zahariev</h1>
     <p class="lede">
-      In six months as a flight-test engineering intern at <strong>Pilatus Aircraft</strong>, I used AI coding agents to ship
-      <strong>10 repositories</strong> of tools for data analysis, test planning, live fleet monitoring and report automation.
-      I also packaged them as <strong>agent skills</strong>, so engineers can run and extend them from chat without learning the code.
+      MSc student in Robotics, Systems and Control at ETH Zurich.
+      This page describes the work I have done in industry, starting with a six-month internship in the flight-test department of <strong>Pilatus Aircraft</strong>,
+      where I built software tools for the department with AI coding agents.
     </p>
-    <div class="cta">
-      <a class="btn primary" href="#featured">See the flagship project</a>
-      <a class="btn" href="writing/agent-skills-for-engineering-teams.html">Read: agent skills for engineering teams</a>
-    </div>
-  </div>
-  <div class="wrap" style="margin-top:44px">
-    <div class="stats">
-      <div><b>10</b><span>repositories shipped</span></div>
-      <div><b>~30k</b><span>lines of Python &amp; TypeScript</span></div>
-      <div><b>700+</b><span>automated tests</span></div>
-      <div><b>6 mo</b><span>Jul to Dec 2026</span></div>
-    </div>
   </div>
 </header>
 
-<section id="ai">
+<section id="experience">
   <div class="wrap">
-    <h2>How I work with AI</h2>
-    <p class="section-intro">
-      A coding agent is fast but not careful, so the speed is only worth having with structure around it.
-      These are the habits that let me ship this much code into a safety-relevant engineering department and still trust it.
-    </p>
-    <div class="principles">
-      <div class="principle">
-        <span class="num">01</span>
-        <h3>The model configures, code computes</h3>
-        <p>LLMs read the messy inputs (PDF test cards, handwritten notes) and turn them into a reviewable config. A deterministic, tested engine produces every number, so nothing in an output was guessed by a model.</p>
-      </div>
-      <div class="principle">
-        <span class="num">02</span>
-        <h3>Skills are the user interface</h3>
-        <p>Engineers type <code>/find-test-points</code> or ask to scaffold a new analysis in Copilot chat. Reusable agent skills replace CLI docs and onboarding, and they encode the team's conventions.</p>
-      </div>
-      <div class="principle">
-        <span class="num">03</span>
-        <h3>Every repo teaches its agent</h3>
-        <p>Each project and each analysis has its own <code>AGENTS.md</code> covering data layout, naming, units, sign conventions and what not to touch. A new agent session starts with what an experienced colleague would know.</p>
-      </div>
-      <div class="principle">
-        <span class="num">04</span>
-        <h3>Tests are the contract</h3>
-        <p>700+ tests, input-contract suites and real-browser layout checks let me hand large refactors to agents safely. When a change breaks something, a test fails instead of a flight-test report going out wrong.</p>
-      </div>
-      <div class="principle">
-        <span class="num">05</span>
-        <h3>Unknown stays unknown</h3>
-        <p>Missing data is never interpolated or replaced with a default. Results carry provenance and retrieval time, and what can't be derived is marked <code>[TBD]</code> or <code>UNKNOWN</code>. This matters even more once agents are writing the code.</p>
-      </div>
-      <div class="principle">
-        <span class="num">06</span>
-        <h3>Templates over one-offs</h3>
-        <p>New analyses come from a template plus a <code>config.toml</code>, so an agent extends a known pattern rather than inventing a new one. A new analysis is mostly configuration, which is easy to review.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    <p class="kicker">Experience</p>
 
-<section id="featured">
-  <div class="wrap">
-    <h2>Featured: test-point-finder</h2>
-    <p class="section-intro">A flight-test card lists manoeuvres such as a stall, a loop or an engine air start. This agent skill finds where each one happened in hours of recorded flight data.</p>
-    <div class="featured">
-      <span class="tag">VS Code Copilot agent skill · Python</span>
-      <h3>From a scanned test card to a verified result table, in one chat command</h3>
-      <p style="color:var(--muted);margin:6px 0 0">Finding test points used to mean scrolling through time histories by hand. Now the engineer attaches the card (a PDF plus a scan with handwritten notes) and runs <code>/find-test-points</code>.</p>
+    <!-- One <div class="job"> per position, most recent first. -->
+    <div class="job" id="pilatus">
+      <header class="job-head">
+        <h2>Pilatus Aircraft</h2>
+        <p class="role">Flight-test engineering intern · Jul to Dec 2026</p>
+      </header>
 
-      <div class="flow" aria-label="Pipeline">
-        <div class="step ai"><b>AGENT</b>Reads the test card and the handwritten notes</div>
-        <div class="step ai"><b>AGENT</b>Writes a reviewable <code>config.toml</code> with anchors and checks</div>
-        <div class="step det"><b>ENGINE</b>Deterministic search, PASS/FAIL checks and ranking</div>
-        <div class="step det"><b>OUTPUT</b>Excel table, plots with the window shaded, CSV time histories</div>
+      <p class="job-summary">
+        Built software for the flight-test department covering flight-data analysis, test planning, live fleet monitoring and report automation.
+        The code was written with AI coding agents under review, and the tools were packaged as agent skills, so engineers can run and extend them from VS Code Copilot chat without learning the code.
+        The aircraft involved are the public Pilatus types PC-7 Mk II, PC-7 Mk X, PC-12, PC-21 and PC-24.
+      </p>
+
+      <div class="stats">
+        <div><b>10</b><span>repositories</span></div>
+        <div><b>~30k</b><span>lines of Python &amp; TypeScript</span></div>
+        <div><b>700+</b><span>automated tests</span></div>
+        <div><b>6 mo</b><span>Jul to Dec 2026</span></div>
       </div>
 
-      <div class="two-col">
-        <div>
-          <h4>How it finds a test point</h4>
-          <ul>
-            <li><strong>Aircraft profiles</strong> map neutral roles (<code>alt_ft</code>, <code>ias_kt</code>, <code>gear_down</code>…) to each aircraft's channels, so the same card logic works on four aircraft types.</li>
-            <li><strong>Anchors</strong> locate candidates: a discrete transition, a steady state held for a minimum time, or a custom function.</li>
-            <li><strong>Checks</strong> test the card conditions (altitude, gear, flaps, power, speed) on every candidate.</li>
-            <li><strong>Ranking</strong> picks the best candidate and gives one of five statuses: MATCH, PARTIAL, NO MATCH, NOT FOUND or NO RECORDING.</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Why it's built this way</h4>
-          <ul>
-            <li>The LLM never decides whether a test point passed. It only writes the config that a human can read and the engine runs.</li>
-            <li>Handwritten times are used <em>only as a cross-check</em>: a column shows how far each one is from the detected time.</li>
-            <li>Every candidate is kept in the workbook, so a reviewer can see why the engine chose the one it did.</li>
-            <li>Seven worked cards (stalls in turning flight, loops, autopilot mode changes, a Mach climb, an air start) serve as examples for the agent and as regression tests.</li>
-          </ul>
+      <div class="job-part" id="pilatus-featured">
+        <h3>Main project: test-point-finder</h3>
+        <p class="part-intro">A flight-test card lists manoeuvres such as a stall, a loop or an engine air start. This agent skill finds where each one happened in hours of recorded flight data.</p>
+        <div class="featured">
+          <span class="tag">VS Code Copilot agent skill · Python</span>
+          <h4 class="featured-title">From a scanned test card to a verified result table, in one chat command</h4>
+          <p style="color:var(--muted);margin:6px 0 0">Finding test points used to mean scrolling through time histories by hand. Now the engineer attaches the card (a PDF plus a scan with handwritten notes) and runs <code>/find-test-points</code>.</p>
+
+          <div class="flow" aria-label="Pipeline">
+            <div class="step ai"><b>AGENT</b>Reads the test card and the handwritten notes</div>
+            <div class="step ai"><b>AGENT</b>Writes a reviewable <code>config.toml</code> with anchors and checks</div>
+            <div class="step det"><b>ENGINE</b>Deterministic search, PASS/FAIL checks and ranking</div>
+            <div class="step det"><b>OUTPUT</b>Excel table, plots with the window shaded, CSV time histories</div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <h5>How it finds a test point</h5>
+              <ul>
+                <li><strong>Aircraft profiles</strong> map neutral roles (<code>alt_ft</code>, <code>ias_kt</code>, <code>gear_down</code>…) to each aircraft's channels, so the same card logic works on four aircraft types.</li>
+                <li><strong>Anchors</strong> locate candidates: a discrete transition, a steady state held for a minimum time, or a custom function.</li>
+                <li><strong>Checks</strong> test the card conditions (altitude, gear, flaps, power, speed) on every candidate.</li>
+                <li><strong>Ranking</strong> picks the best candidate and gives one of five statuses: MATCH, PARTIAL, NO MATCH, NOT FOUND or NO RECORDING.</li>
+              </ul>
+            </div>
+            <div>
+              <h5>Why it's built this way</h5>
+              <ul>
+                <li>The LLM never decides whether a test point passed. It only writes the config that a human can read and the engine runs.</li>
+                <li>Handwritten times are used <em>only as a cross-check</em>: a column shows how far each one is from the detected time.</li>
+                <li>Every candidate is kept in the workbook, so a reviewer can see why the engine chose the one it did.</li>
+                <li>Seven worked cards (stalls in turning flight, loops, autopilot mode changes, a Mach climb, an air start) serve as examples for the agent and as regression tests.</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
+
+      <div class="job-part" id="pilatus-tools">
+        <h3>Other tools</h3>
+        <p class="part-intro">Each one has a test suite and README-first documentation.</p>
+        <div class="projects">
+
+          <div class="project">
+            <span class="area">Data platform</span>
+            <h4>famos-magic</h4>
+            <p>A Python toolkit that reads imc FAMOS flight recordings directly, with no licence or GUI, and turns routine manual checks into analyses driven by configuration.</p>
+            <ul>
+              <li>Reader and writer for the imc2 <code>.dat</code> format, including XY data and UTC trigger times</li>
+              <li>A verified channel catalogue, event detection, grouping into episodes, and rates per flight hour</li>
+              <li>Reads only the channels it needs from recordings of 12 to 23 GB</li>
+              <li>Agent skills <code>famos-data</code> and <code>famos-analysis</code> let an agent fetch data or scaffold a new analysis following the team's conventions</li>
+            </ul>
+            <div class="stack"><span>Python</span><span>pandas</span><span>NumPy</span><span>agent skills</span></div>
+          </div>
+
+          <div class="project">
+            <span class="area">Planning · web app</span>
+            <h4>TestWindow</h4>
+            <p>Finds where and when the weather forecast meets a test envelope, such as crosswind on a suitable runway or icing at certain flight levels.</p>
+            <ul>
+              <li>Provider-neutral domain logic, with a deterministic demo provider and a live weather-API adapter</li>
+              <li>Searched about 3,400 airports over 14 days with 68 requests in under a minute</li>
+              <li>Immutable search snapshots, provenance on every value, and request cancellation guards</li>
+              <li>470+ backend and 100+ frontend tests, including real-browser layout regression tests</li>
+            </ul>
+            <div class="stack"><span>FastAPI</span><span>Pydantic</span><span>React 19</span><span>TypeScript</span><span>MapLibre</span></div>
+          </div>
+
+          <div class="project">
+            <span class="area">Live operations</span>
+            <h4>Fleet Flights</h4>
+            <p>A service that turns a live MLAT position feed into detected sorties and syncs taxi, takeoff and landing times into the flight logbook, which used to be done by hand.</p>
+            <ul>
+              <li>State machine that confirms each transition with three observations and handles stale data and telemetry loss</li>
+              <li>Logbook sync worker with a retry queue, exponential backoff and kept permanent failures</li>
+              <li>SQLite persistence, a live dashboard and a systemd deployment</li>
+            </ul>
+            <div class="stack"><span>Python</span><span>SQLite</span><span>JavaScript</span><span>Leaflet</span><span>systemd</span></div>
+          </div>
+
+          <div class="project">
+            <span class="area">Report automation</span>
+            <h4>VSD report tools</h4>
+            <p>Builds Validation Source Data reports, the flight-test evidence package for flight-simulator qualification, from raw test data.</p>
+            <ul>
+              <li>Reports of up to <strong>113 manoeuvres, about 1,390 plots and about 1,650 pages</strong></li>
+              <li>Auto and manual file split, so engineers' remarks survive every regeneration</li>
+              <li>Input-contract test suite, draft mode, and <code>[TBD]</code> wherever information can't be derived</li>
+            </ul>
+            <div class="stack"><span>Python</span><span>Jinja2</span><span>LaTeX</span></div>
+          </div>
+
+          <div class="project">
+            <span class="area">Simulation</span>
+            <h4>pushover-calculator</h4>
+            <p>Plans zero-g pushover manoeuvres with a point-mass model in the vertical plane.</p>
+            <ul>
+              <li>Solver that finds the pitch, entry speed or pull g needed for a target zero-g time</li>
+              <li>Monte Carlo dispersions with probability of success and sensitivities</li>
+              <li>Calibrates drag against recorded flights. Configs stay <code>PLACEHOLDER</code> until every input is verified.</li>
+            </ul>
+            <div class="stack"><span>NumPy</span><span>SciPy</span><span>Streamlit</span></div>
+          </div>
+
+          <div class="project">
+            <span class="area">Live operations</span>
+            <h4>flight-status-tracker</h4>
+            <p>The earlier standalone version of the Fleet Flights decision engine: a CLI for one aircraft with resumable state and an optional open-data fallback source, which a web layer can reuse.</p>
+            <ul>
+              <li>96 unit tests shared with Fleet Flights</li>
+            </ul>
+            <div class="stack"><span>Python</span></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="job-part" id="pilatus-approach">
+        <h3>How the tools were built</h3>
+        <p class="part-intro">
+          Coding agents are fast but not careful. These six practices made their output reliable enough for a safety-relevant engineering department.
+        </p>
+        <div class="principles">
+          <div class="principle">
+            <span class="num">01</span>
+            <h4>The model configures, code computes</h4>
+            <p>LLMs read the messy inputs (PDF test cards, handwritten notes) and turn them into a reviewable config. A deterministic, tested engine produces every number, so nothing in an output was guessed by a model.</p>
+          </div>
+          <div class="principle">
+            <span class="num">02</span>
+            <h4>Skills as the user interface</h4>
+            <p>Engineers type <code>/find-test-points</code> or ask to scaffold a new analysis in Copilot chat. Reusable agent skills replace CLI docs and onboarding, and they encode the team's conventions.</p>
+          </div>
+          <div class="principle">
+            <span class="num">03</span>
+            <h4>Every repository documents itself for agents</h4>
+            <p>Each project and each analysis has its own <code>AGENTS.md</code> covering data layout, naming, units, sign conventions and what not to touch, so a new agent session starts with what an experienced colleague would know.</p>
+          </div>
+          <div class="principle">
+            <span class="num">04</span>
+            <h4>Tests are the contract</h4>
+            <p>700+ tests, input-contract suites and real-browser layout checks make it safe to hand large refactors to agents. When a change breaks something, a test fails instead of a flight-test report going out wrong.</p>
+          </div>
+          <div class="principle">
+            <span class="num">05</span>
+            <h4>Unknown stays unknown</h4>
+            <p>Missing data is never interpolated or replaced with a default. Results carry provenance and retrieval time, and what can't be derived is marked <code>[TBD]</code> or <code>UNKNOWN</code>.</p>
+          </div>
+          <div class="principle">
+            <span class="num">06</span>
+            <h4>Templates over one-offs</h4>
+            <p>New analyses come from a template plus a <code>config.toml</code>, so an agent extends a known pattern rather than inventing a new one. A new analysis is mostly configuration, which is easy to review.</p>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
 
-<section id="projects">
-  <div class="wrap">
-    <h2>Other tools I built</h2>
-    <p class="section-intro">All built AI-first, with agent-written code under human review, test suites and README-first documentation. They cover the public Pilatus types PC-7 Mk II, PC-7 Mk X, PC-12, PC-21 and PC-24.</p>
-    <div class="projects">
-
-      <div class="project">
-        <span class="area">Data platform</span>
-        <h3>famos-magic</h3>
-        <p>A Python toolkit that reads imc FAMOS flight recordings directly, with no licence or GUI, and turns routine manual checks into analyses driven by configuration.</p>
-        <ul>
-          <li>Reader and writer for the imc2 <code>.dat</code> format, including XY data and UTC trigger times</li>
-          <li>A verified channel catalogue, event detection, grouping into episodes, and rates per flight hour</li>
-          <li>Reads only the channels it needs from recordings of 12 to 23 GB</li>
-          <li>Agent skills <code>famos-data</code> and <code>famos-analysis</code> let an agent fetch data or scaffold a new analysis following the team's conventions</li>
-        </ul>
-        <div class="stack"><span>Python</span><span>pandas</span><span>NumPy</span><span>agent skills</span></div>
-      </div>
-
-      <div class="project">
-        <span class="area">Planning · web app</span>
-        <h3>TestWindow</h3>
-        <p>Finds where and when the weather forecast meets a test envelope, such as crosswind on a suitable runway or icing at certain flight levels.</p>
-        <ul>
-          <li>Provider-neutral domain logic, with a deterministic demo provider and a live weather-API adapter</li>
-          <li>Searched about 3,400 airports over 14 days with 68 requests in under a minute</li>
-          <li>Immutable search snapshots, provenance on every value, and request cancellation guards</li>
-          <li>470+ backend and 100+ frontend tests, including real-browser layout regression tests</li>
-        </ul>
-        <div class="stack"><span>FastAPI</span><span>Pydantic</span><span>React 19</span><span>TypeScript</span><span>MapLibre</span></div>
-      </div>
-
-      <div class="project">
-        <span class="area">Live operations</span>
-        <h3>Fleet Flights</h3>
-        <p>A service that turns a live MLAT position feed into detected sorties and syncs taxi, takeoff and landing times into the flight logbook, which used to be done by hand.</p>
-        <ul>
-          <li>State machine that confirms each transition with three observations and handles stale data and telemetry loss</li>
-          <li>Logbook sync worker with a retry queue, exponential backoff and kept permanent failures</li>
-          <li>SQLite persistence, a live dashboard and a systemd deployment</li>
-        </ul>
-        <div class="stack"><span>Python</span><span>SQLite</span><span>JavaScript</span><span>Leaflet</span><span>systemd</span></div>
-      </div>
-
-      <div class="project">
-        <span class="area">Report automation</span>
-        <h3>VSD report tools</h3>
-        <p>Builds Validation Source Data reports, the flight-test evidence package for flight-simulator qualification, from raw test data.</p>
-        <ul>
-          <li>Reports of up to <strong>113 manoeuvres, about 1,390 plots and about 1,650 pages</strong></li>
-          <li>Auto and manual file split, so engineers' remarks survive every regeneration</li>
-          <li>Input-contract test suite, draft mode, and <code>[TBD]</code> wherever information can't be derived</li>
-        </ul>
-        <div class="stack"><span>Python</span><span>Jinja2</span><span>LaTeX</span></div>
-      </div>
-
-      <div class="project">
-        <span class="area">Simulation</span>
-        <h3>pushover-calculator</h3>
-        <p>Plans zero-g pushover manoeuvres with a point-mass model in the vertical plane.</p>
-        <ul>
-          <li>Solver that finds the pitch, entry speed or pull g needed for a target zero-g time</li>
-          <li>Monte Carlo dispersions with probability of success and sensitivities</li>
-          <li>Calibrates drag against recorded flights. Configs stay <code>PLACEHOLDER</code> until every input is verified.</li>
-        </ul>
-        <div class="stack"><span>NumPy</span><span>SciPy</span><span>Streamlit</span></div>
-      </div>
-
-      <div class="project">
-        <span class="area">Live operations</span>
-        <h3>flight-status-tracker</h3>
-        <p>The earlier standalone version of the Fleet Flights decision engine: a CLI for one aircraft with resumable state and an optional open-data fallback source, which a web layer can reuse.</p>
-        <ul>
-          <li>96 unit tests shared with Fleet Flights</li>
-        </ul>
-        <div class="stack"><span>Python</span></div>
-      </div>
-
-    </div>
   </div>
 </section>
 
 <section id="writing">
   <div class="wrap">
     <h2>Writing</h2>
-    <p class="section-intro">What I've learned about putting AI agents to work in an engineering team.</p>
+    <p class="section-intro">A longer write-up of the design pattern behind the Pilatus tools.</p>
     <a class="post-card" href="writing/agent-skills-for-engineering-teams.html">
       <span class="meta">Essay · 7 min read</span>
       <h3>Let the model configure, not compute: agent skills for engineering teams</h3>
-      <p>How I split flight-test tools into a part the LLM handles and a deterministic part, so engineers get the convenience of chat without numbers they can't trust.</p>
+      <p>How the flight-test tools are split into a part the LLM handles and a deterministic part, so engineers get the convenience of chat without numbers they can't trust.</p>
     </a>
   </div>
 </section>
 
-<section id="skills">
+<section id="education">
   <div class="wrap">
-    <h2>Skills</h2>
+    <h2>Education &amp; skills</h2>
     <dl class="skills">
+      <dt>Education</dt>
+      <dd>MSc Robotics, Systems and Control, ETH Zurich (in progress)<br>BSc Mechanical Engineering, ETH Zurich, including an exchange semester at the University of Toronto</dd>
       <dt>AI-assisted engineering</dt>
       <dd>Agent skills, <code>AGENTS.md</code> repository conventions, VS Code Copilot agent workflows, LLM-plus-deterministic-engine design, worked examples as regression tests</dd>
       <dt>Languages</dt>
@@ -247,13 +258,12 @@
 
 <section id="contact">
   <div class="wrap">
-    <h2>About &amp; contact</h2>
+    <h2>Contact</h2>
     <p class="section-intro" style="margin-bottom:20px">
-      I'm studying for an MSc in Robotics, Systems and Control at ETH Zurich, after a BSc in Mechanical Engineering at ETH and an exchange semester at the University of Toronto.
-      I'm looking for roles where AI agents and real engineering systems meet: applied AI, developer tooling and agentic workflows.
+      I'm interested in roles where AI agents and real engineering systems meet: applied AI, developer tooling and agentic workflows.
     </p>
     <div class="cta">
-      <a class="btn primary" href="mailto:martin.k.zahariev@icloud.com">Email me</a>
+      <a class="btn primary" href="mailto:martin.k.zahariev@icloud.com">Email</a>
       <!-- Add LinkedIn once the profile URL is known:
       <a class="btn" href="https://www.linkedin.com/in/YOUR-LINKEDIN/">LinkedIn</a> -->
       <a class="btn" href="https://github.com/kubaniak">GitHub</a>
@@ -263,7 +273,7 @@
 
 <footer>
   <div class="wrap">
-    <p>This page describes tools I built during my internship in the Pilatus Aircraft flight-test department. It contains no company code, data, internal systems or test results.</p>
+    <p>The Pilatus section describes tools built during an internship in the Pilatus Aircraft flight-test department. It contains no company code, data, internal systems or test results.</p>
     <p>Pilatus, PC-7, PC-12, PC-21 and PC-24 are names of the company's public products. © 2026 Martin Zahariev</p>
   </div>
 </footer>
