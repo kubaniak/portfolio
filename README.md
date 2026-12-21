@@ -19,9 +19,8 @@ Both pages carry `<meta name="robots" content="noindex">`, so search engines lea
 
 ## Before publishing
 
-1. Add the LinkedIn URL in the contact section of `index.html` (currently commented out).
-2. Get written approval from Pilatus for the final text.
-3. Optional: add impact numbers you can back up (hours saved, number of users) to the project cards.
+1. Get written approval from Pilatus for the final text.
+2. Optional: add impact numbers you can back up (hours saved, number of users) to the project cards.
 
 ## Deploy
 
