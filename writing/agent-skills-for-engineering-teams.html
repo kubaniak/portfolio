@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let the model configure, not compute · Martin Zahariev</title>
+  <meta name="description" content="How to split engineering tools into an LLM layer and a deterministic layer, so engineers get the convenience of chat without numbers they can't trust.">
+  <meta property="og:title" content="Let the model configure, not compute: agent skills for engineering teams">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="name" href="../index.html">Martin Zahariev</a>
+    <ul>
+      <li class="hide-sm"><a href="../index.html#ai">How I work</a></li>
+      <li><a href="../index.html#featured">Featured</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<article>
+  <p class="eyebrow"><a href="../index.html#writing">← Writing</a></p>
+  <h1>Let the model configure, not compute: agent skills for engineering teams</h1>
+  <p class="byline">Martin Zahariev · December 2026 · 7 min read</p>
+
+  <p>
+    For six months I built software for an aircraft flight-test department, and almost all of it was written with AI coding agents.
+    That part is now ordinary. What I found more interesting was the next step: turning those tools into something
+    the other engineers could run and extend themselves, through chat, without learning the codebase.
+  </p>
+  <p>
+    The obvious version of this is "let the engineer ask the LLM." In a field where a wrong number can end up in a
+    certification document, that version is dangerous. This essay is about the version that worked.
+  </p>
+
+  <h2>The problem: messy inputs, strict outputs</h2>
+  <p>
+    Take a typical task. A flight-test card lists a dozen test points, such as a stall in turning flight, a loop or an engine air start,
+    each with conditions like altitude band, gear and flap configuration, and power setting. After the flight, someone has to find
+    where each test point happened in hours of recorded data, check that the conditions were met, and report it.
+  </p>
+  <p>
+    The <em>inputs</em> are exactly what language models are good at: a PDF in prose, a scanned copy with handwritten times
+    in the margin, and domain jargon. The <em>outputs</em> are exactly what language models are bad at: precise timestamps,
+    pass/fail decisions on physical thresholds, and a result someone signs off on.
+  </p>
+  <p>So I split the tool along that line.</p>
+
+  <h2>The pattern: the agent writes a config, an engine runs it</h2>
+  <p>
+    In <strong>test-point-finder</strong>, the engineer attaches the test card and types <code>/find-test-points</code> in VS Code Copilot chat.
+    The agent skill does not search the data. It writes a small, readable configuration file:
+  </p>
+<pre><code>[[test_point]]
+name     = "Stall, 30° bank, gear down, flaps landing"
+anchor   = { type = "steady_state", role = "bank_deg", target = 30, tol = 5, min_s = 3 }
+required = ["gear_down", "flaps_landing", "alt_band"]
+
+[test_point.checks]
+alt_band      = { role = "alt_ft", min = 9000, max = 11000 }
+gear_down     = { role = "gear_down", equals = true }
+flaps_landing = { role = "flap_pos", equals = "LDG" }</code></pre>
+  <p>
+    A deterministic engine then does all the work: it locates candidates through <em>anchors</em> (a discrete transition, a steady state
+    held for a minimum time), evaluates every <em>check</em> as PASS or FAIL, ranks the candidates, and gives each test point one of five statuses:
+    MATCH, PARTIAL, NO MATCH, NOT FOUND or NO RECORDING. The output is an Excel workbook with every candidate kept,
+    plus plots with the detected window shaded.
+  </p>
+  <blockquote>The LLM never decides whether a test point passed. It only writes the question in a form a machine can answer and a human can review.</blockquote>
+  <p>This gives three properties that matter in a regulated environment:</p>
+  <ul>
+    <li><strong>Reviewability.</strong> An engineer can read the config in thirty seconds and spot a wrong altitude band. Nobody can review a model's reasoning that well.</li>
+    <li><strong>Reproducibility.</strong> The same config on the same data gives the same answer next month, and can be re-run on other flights.</li>
+    <li><strong>Honest failure.</strong> If the data doesn't contain the manoeuvre, the result is NOT FOUND. The engine can't produce a plausible-looking answer, because it doesn't generate answers.</li>
+  </ul>
+
+  <h2>Handwritten notes: a cross-check, not a source</h2>
+  <p>
+    The scanned card often has the flight-test engineer's handwritten times next to each point. It's tempting to use them as the answer,
+    and the agent can read them well enough. I deliberately use them only as a <em>cross-check</em>: the workbook has a column showing
+    how far the written time is from the detected one. A large gap is a flag for a person to look at, not a correction for the model to apply.
+  </p>
+  <p>
+    The general rule is that whatever the model reads goes into a check, and only measured data produces a result.
+  </p>
+
+  <h2>Skills as the team's interface</h2>
+  <p>
+    The second lesson was that an <strong>agent skill is a better user interface than a CLI</strong> for most engineers. Nobody
+    remembers flags. Everyone can say "find the test points on this card for flights 412 and 415."
+    The skill handles the plumbing: which aircraft profile to load, where the recordings are, how to call the engine and which outputs to produce.
+  </p>
+  <p>
+    The same idea scaled to the analysis toolkit underneath. Two repository-level skills, <code>famos-data</code> and
+    <code>famos-analysis</code>, let an agent load flight recordings or scaffold a complete new analysis package from a template:
+    config file, event detection, Excel report and tests. A new analysis becomes mostly configuration that an engineer can
+    review, instead of a new script in a new style.
+  </p>
+
+  <h2>Every repository teaches its agent</h2>
+  <p>
+    Agents start each session knowing nothing about your project. Every repository and every analysis in mine has an
+    <code>AGENTS.md</code> that holds what an experienced colleague would tell you on day one:
+  </p>
+  <ul>
+    <li>where the data lives and how files are named;</li>
+    <li>the verified channel catalogue, with units, scaling and sign conventions;</li>
+    <li>which files are generated and which are hand-maintained and must never be overwritten;</li>
+    <li>how to run the tests, and that they must pass before anything is called done.</li>
+  </ul>
+  <p>
+    This is cheap to write and pays off quickly. Most agent mistakes I saw early on were convention mistakes, not logic mistakes:
+    a wrong sign, a channel in the wrong unit, an overwritten manual file. Writing the conventions down removed most of them.
+  </p>
+
+  <h2>Tests are what make agent speed safe</h2>
+  <p>
+    Across the ten repositories there are more than 700 automated tests. They aren't there for coverage numbers. They are what
+    lets me hand an agent a large refactor and accept the result. The worked test cards double as regression tests:
+    if a change to the engine moves a detected stall by two seconds, a test fails before any engineer sees the result.
+  </p>
+  <p>
+    In TestWindow, a weather-planning web app, the same idea applied to the frontend. Real-browser layout tests at laptop resolutions
+    caught visual regressions that agents tend to introduce without noticing.
+  </p>
+
+  <h2>The related principle: unknown stays unknown</h2>
+  <p>
+    The same idea runs through all the tools. Missing data is never interpolated or replaced with a default.
+    In TestWindow, a missing forecast value is shown as <em>unknown</em>, never as zero, and every result carries its source and
+    retrieval time. In the simulator-qualification reports, any field that can't be derived from the data is printed
+    as <code>[TBD]</code> in the PDF. The pushover calculator marks its own configurations <code>PLACEHOLDER</code> until every input is verified.
+  </p>
+  <p>
+    This matters more once agents write the code, because the easiest way for an agent to make a test pass is to fill a gap with
+    something plausible. Making "unknown" a valid, visible state in the design removes that shortcut.
+  </p>
+
+  <div class="callout">
+    <p><strong>The short version.</strong> Use the model for what is ambiguous: reading documents, understanding intent, writing configuration.
+    Use code for what has to be exact: thresholds, timestamps, decisions. Connect the two with a file a human can review, and write the
+    team's conventions down where the agent will read them.</p>
+  </div>
+
+  <p style="margin-top:40px"><a href="../index.html">← Back to the portfolio</a></p>
+</article>
+
+<footer>
+  <div class="wrap">
+    <p>The config snippet is an illustrative example, not taken from a real test card. This article contains no company data or test results.</p>
+    <p>© 2026 Martin Zahariev</p>
+  </div>
+</footer>
+
+</body>
+</html>
